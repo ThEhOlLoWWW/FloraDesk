@@ -71,9 +71,15 @@ export function createPlantCard(plant) {
 
 export function renderPlants(plants) {
   const plantsGrid = document.getElementById("plants-grid");
+  const emptyState = document.getElementById("empty-state");
   plantsGrid.replaceChildren();
-  for (const plant of plants) {
-    const plantCard = createPlantCard(plant);
-    plantsGrid.appendChild(plantCard);
+  if (plants.length === 0) {
+    emptyState.hidden = false;
+  } else {
+    emptyState.hidden = true;
+    for (const plant of plants) {
+      const plantCard = createPlantCard(plant);
+      plantsGrid.appendChild(plantCard);
+    }
   }
 }
