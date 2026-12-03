@@ -36,6 +36,15 @@ export function createPlantCard(plant) {
   plantWatering.textContent = plant.watering;
   plantWatering.className = "plant-card__watering";
 
+  const editButton = document.createElement("button");
+  editButton.textContent = "Modifier";
+  editButton.type = "button";
+  editButton.dataset.plantId = plant.id;
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+  deleteButton.type = "button";
+
   plantCard.append(
     plantImage,
     plantName,
@@ -45,6 +54,8 @@ export function createPlantCard(plant) {
     plantWatering,
     plantQuantity,
     plantPrice,
+    editButton,
+    deleteButton,
   );
 
   if (plant.quantity <= 5) {

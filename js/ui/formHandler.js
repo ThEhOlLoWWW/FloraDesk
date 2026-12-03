@@ -1,6 +1,7 @@
 import { getInventory, setInventory } from "../state/inventoryState.js";
 import { renderPlants } from "./plantRenderer.js";
 
+export const plantGrid = document.getElementById("plants-grid");
 export const plantForm = document.getElementById("plant-form");
 export const inputPlantName = document.getElementById("plant-name");
 export const errorPlantName = document.getElementById("name-error");
@@ -14,6 +15,8 @@ export const inputPlantPrice = document.getElementById("plant-price");
 export const errorPlantPrice = document.getElementById("price-error");
 export const inputPlantImage = document.getElementById("plant-image");
 export const errorPlantImage = document.getElementById("image-error");
+export const inputPlantScientificName =
+  document.getElementById("plant-scientific");
 
 const nameRegex = /\S/;
 const categoryRegex = /\S/;
@@ -33,6 +36,8 @@ export function clearFieldError(inputElement, errorElement) {
   errorElement.textContent = "";
   inputElement.setAttribute("aria-invalid", "false");
 }
+
+let editingPlantId = null;
 
 plantForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -88,25 +93,47 @@ plantForm.addEventListener("submit", (event) => {
   }
 
   const plantScientificName = formData.get("scientificName");
-  const plantId = crypto.randomUUID();
-
-  const newPlant = {
-    id: plantId,
-    name: plantName,
-    scientificName: plantScientificName,
-    category: plantCategory,
-    exposition: plantExposition,
-    watering: "Modéré",
-    quantity: plantQuantity,
-    price: plantPrice,
-    image: plantImage,
-  };
 
   const currentInventory = getInventory();
-  currentInventory.push(newPlant);
-  setInventory(currentInventory);
+  if (editingPlantId === null) {
+    const plantId = crypto.randomUUID();
 
+    const newPlant = {
+      id: plantId,
+      name: plantName,
+      scientificName: plantScientificName,
+      category: plantCategory,
+      exposition: plantExposition,
+      watering: "Modéré",
+      quantity: plantQuantity,
+      price: plantPrice,
+      image: plantImage,
+    };
+
+    currentInventory.push(newPlant);
+  } else {
+    const plantToEdit = currentInventory.find(
+      (plant) => plant.id === editingPlantId,
+    );
+
+    if (!plantToEdit) return;
+
+    Object.assign(plantToEdit, {
+      name: plantName,
+      scientificName: plantScientificName,
+      category: plantCategory,
+      exposition: plantExposition,
+      price: plantPrice,
+      quantity: plantQuantity,
+      image: plantImage,
+    });
+
+    editingPlantId = null;
+  }
+
+  setInventory(currentInventory);
   renderPlants(currentInventory);
+  plantForm.reset();
 });
 
 inputPlantName.addEventListener("input", () => {
@@ -167,4 +194,22 @@ inputPlantImage.addEventListener("input", () => {
   } else {
     clearFieldError(inputPlantImage, errorPlantImage);
   }
+});
+
+plantGrid.addEventListener("click", (event) => {
+  const editButton = event.target.closest("button[data-plant-id]");
+  if (!editButton) return;
+  const plantId = editButton.dataset.plantId;
+  const plant = getInventory().find((item) => item.id === plantId);
+  editingPlantId = plant ? plant.id : null;
+
+  if (!plant) return;
+
+  inputPlantName.value = plant.name;
+  inputPlantScientificName.value = plant.scientificName;
+  inputPlantCategory.value = plant.category;
+  inputPlantExposition.value = plant.exposition;
+  inputPlantQuantity.value = plant.quantity;
+  inputPlantPrice.value = plant.price;
+  inputPlantImage.value = plant.image;
 });
