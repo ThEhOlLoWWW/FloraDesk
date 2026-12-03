@@ -1,5 +1,6 @@
 import { getInventory, setInventory } from "../state/inventoryState.js";
 import { renderPlants } from "./plantRenderer.js";
+import { renderDashboard } from "./dashboardRenderer.js";
 
 export const plantGrid = document.getElementById("plants-grid");
 export const plantForm = document.getElementById("plant-form");
@@ -132,6 +133,7 @@ plantForm.addEventListener("submit", (event) => {
   }
 
   setInventory(currentInventory);
+  renderDashboard(currentInventory);
   renderPlants(currentInventory);
   plantForm.reset();
 });
@@ -229,5 +231,6 @@ plantGrid.addEventListener("click", (event) => {
     (plant) => plant.id !== plantId,
   );
   setInventory(updatedInventory);
+  renderDashboard(updatedInventory);
   renderPlants(updatedInventory);
 });
