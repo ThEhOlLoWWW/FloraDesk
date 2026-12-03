@@ -44,6 +44,7 @@ export function createPlantCard(plant) {
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
   deleteButton.type = "button";
+  deleteButton.dataset.deletePlantId = plant.id;
 
   plantCard.append(
     plantImage,
