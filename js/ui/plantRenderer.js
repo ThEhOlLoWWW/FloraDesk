@@ -1,95 +1,67 @@
-// js/ui/plantRenderer.js
+export function createPlantCard(plant) {
+  const plantCard = document.createElement("div");
+  plantCard.className = "plant-card";
+  plantCard.id = `plant-${plant.id}`;
 
-const CRITICAL_STOCK_LIMIT = 5;
+  const plantName = document.createElement("h3");
+  plantName.className = "plant-card__name";
+  plantName.textContent = plant.name;
 
-const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">' +
-      '<rect width="400" height="300" fill="#133126"/>' +
-      '<text x="200" y="150" font-size="72" text-anchor="middle" dominant-baseline="middle">🌱</text>' +
-      "</svg>",
+  const plantScientificName = document.createElement("p");
+  plantScientificName.className = "plant-card__scientific";
+  plantScientificName.textContent = plant.scientificName;
+
+  const plantImage = document.createElement("img");
+  plantImage.className = "plant-card__image";
+  plantImage.src = plant.image;
+  plantImage.alt = plant.name;
+
+  const plantCategory = document.createElement("p");
+  plantCategory.className = "plant-card__category";
+  plantCategory.textContent = plant.category;
+
+  const plantQuantity = document.createElement("p");
+  plantQuantity.className = "plant-card__quantity";
+  plantQuantity.textContent = plant.quantity;
+
+  const plantPrice = document.createElement("p");
+  plantPrice.textContent = `${plant.price} DH`;
+  plantPrice.className = "plant-card__price";
+
+  const plantExposition = document.createElement("p");
+  plantExposition.className = "plant-card__exposition";
+  plantExposition.textContent = plant.exposition;
+
+  const plantWatering = document.createElement("p");
+  plantWatering.textContent = plant.watering;
+  plantWatering.className = "plant-card__watering";
+
+  plantCard.append(
+    plantImage,
+    plantName,
+    plantScientificName,
+    plantCategory,
+    plantExposition,
+    plantWatering,
+    plantQuantity,
+    plantPrice,
   );
 
-function createPlantCard(plant) {
-  const card = document.createElement("article");
-  card.id = `plant-${plant.id}`;
-  card.className = "plant-card panel";
-
-  const image = document.createElement("img");
-  image.alt = `Photo de ${plant.name}`;
-  image.loading = "lazy";
-
-  if (typeof plant.image === "string" && plant.image.trim() !== "") {
-    image.src = plant.image;
-    image.addEventListener(
-      "error",
-      () => {
-        image.src = FALLBACK_IMAGE;
-      },
-      { once: true },
-    );
-  } else {
-    image.src = FALLBACK_IMAGE;
+  if (plant.quantity <= 5) {
+    const plantBadge = document.createElement("span");
+    plantBadge.className = "plant-card__badge";
+    plantBadge.textContent = "Stock critique";
+    plantCard.appendChild(plantBadge);
   }
 
-  const name = document.createElement("h3");
-  name.className = "plant-card__name";
-  name.textContent = plant.name;
-
-  const scientificName = document.createElement("p");
-  scientificName.className = "plant-card__scientific kpi__label";
-
-  const scientificText = document.createElement("em");
-  scientificText.textContent = plant.scientificName;
-  scientificName.append(scientificText);
-
-  const category = document.createElement("p");
-  category.textContent = `Catégorie : ${plant.category}`;
-
-  const exposition = document.createElement("p");
-  exposition.textContent = `Exposition : ${plant.exposition}`;
-
-  const quantity = document.createElement("p");
-  quantity.textContent = `Quantité : ${plant.quantity}`;
-
-  const price = document.createElement("p");
-  price.textContent = `Prix : ${Number(plant.price).toFixed(2)} DH`;
-
-  card.append(image);
-
-  if (plant.quantity <= CRITICAL_STOCK_LIMIT) {
-    const badge = document.createElement("span");
-    badge.className = "plant-card__badge";
-    badge.textContent = "Stock critique";
-    card.append(badge);
-  }
-
-  card.append(name, scientificName, category, exposition, quantity, price);
-
-  return card;
+  return plantCard;
 }
 
 export function renderPlants(plants) {
-  const grid = document.getElementById("plants-grid");
-
-  if (!grid) {
-    console.error("renderPlants: element #plants-grid not found.");
-    return;
-  }
-
-  if (!Array.isArray(plants)) {
-    console.error("renderPlants: expected an array of plants.");
-    return;
-  }
-
-  grid.replaceChildren();
-
-  const fragment = document.createDocumentFragment();
-
+  const plantsGrid = document.getElementById("plants-grid");
+  plantsGrid.replaceChildren();
   for (const plant of plants) {
-    fragment.append(createPlantCard(plant));
+    const plantCard = createPlantCard(plant);
+    plantsGrid.appendChild(plantCard);
   }
-
-  grid.append(fragment);
 }
