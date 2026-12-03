@@ -213,3 +213,21 @@ plantGrid.addEventListener("click", (event) => {
   inputPlantPrice.value = plant.price;
   inputPlantImage.value = plant.image;
 });
+
+plantGrid.addEventListener("click", (event) => {
+  const deleteButton = event.target.closest("button[data-delete-plant-id]");
+  if (!deleteButton) return;
+  const plantId = deleteButton.dataset.deletePlantId;
+  const plant = getInventory().find((item) => item.id === plantId);
+  if (!plant) return;
+
+  const userConfirmed = confirm("Delete this item permanently?");
+  if (!userConfirmed) {
+    return;
+  }
+  const updatedInventory = getInventory().filter(
+    (plant) => plant.id !== plantId,
+  );
+  setInventory(updatedInventory);
+  renderPlants(updatedInventory);
+});
