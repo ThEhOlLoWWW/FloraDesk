@@ -4,6 +4,12 @@ FloraDesk is a responsive web application designed to simplify plant nursery man
 
 The application is built with **Vanilla JavaScript, HTML5, and CSS3**, without using any JavaScript frameworks.
 
+## 🔗 Project Links
+
+- **GitHub Repository:** [FloraDesk](https://github.com/ThEhOlLoWWW/FloraDesk)
+- **Live Application:** [Open FloraDesk](https://thehollowww.github.io/FloraDesk/)
+- **Project Board:** [GitHub Projects](https://github.com/users/ThEhOlLoWWW/projects/6)
+
 ## ✨ Features
 
 ### 📊 Dashboard & Statistics
@@ -60,7 +66,7 @@ The application is built with **Vanilla JavaScript, HTML5, and CSS3**, without u
 | JavaScript ES6+ | Application logic and DOM manipulation              |
 | Fetch API       | Loading local JSON data and consuming external APIs |
 | Open-Meteo API  | Geocoding and current weather information           |
-| Git & GitHub    | Version control and project collaboration workflow  |
+| Git & GitHub    | Version control and project management              |
 
 **JavaScript concepts and methods used:**
 
@@ -119,7 +125,7 @@ No package installation or API key is required.
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/ThEhOlLoWWW/FloraDesk.git
    ```
 
 2. Navigate to the project directory:
@@ -157,21 +163,6 @@ Documentation:
 - [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
 - [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
 
-## 📸 Screenshots
-
-Add screenshots of the actual application interface in this section before publishing the repository.
-
-Suggested screenshots:
-
-- **Dashboard:** Statistics and weather widget.
-- **Inventory:** Plant cards and stock information.
-- **Plant Management:** Add/edit form and validation feedback.
-- **Search & Filtering:** Search, category filtering, and sorting.
-
-<!-- Replace the following examples with screenshots captured from the finished application. -->
-<!-- ![FloraDesk Dashboard](assets/images/dashboard.png) -->
-<!-- ![FloraDesk Inventory](assets/images/inventory.png) -->
-
 ## 📝 Notes
 
 - The initial plant inventory is loaded from `plants.json`.
@@ -179,10 +170,10 @@ Suggested screenshots:
 - Changes are not persisted after a page reload.
 - Weather information requires an internet connection.
 
-## 👨‍💻 Project
+## 👨‍💻 Project Information
 
-**FloraDesk — Gestion de Pépinière & Smart Farming**
+**Project:** FloraDesk — Gestion de Pépinière & Smart Farming
 
-Developed as part of the YouCode training program.
+**Training Program:** YouCode
 
-**Year:** 2026–2027
+**Academic Year:** 2026–2027
