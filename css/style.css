@@ -1,7 +1,3 @@
-/* =========================================================
-   FloraDesk — vanilla CSS (thème sombre, couleurs unies)
-   ========================================================= */
-
 :root {
   --bg: #07170f;
   --surface: #0e271d;
@@ -460,9 +456,7 @@ select.field option {
   border-top: 1px solid var(--line);
 }
 
-/* =========================================================
-   Responsive
-   ========================================================= */
+/* ---------- Responsive ---------- */
 @media (max-width: 559px) {
   .site-nav a {
     display: none;
