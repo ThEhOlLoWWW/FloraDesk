@@ -22,7 +22,7 @@ export function createPlantCard(plant) {
 
   const plantQuantity = document.createElement("p");
   plantQuantity.className = "plant-card__quantity";
-  plantQuantity.textContent = plant.quantity;
+  plantQuantity.textContent = "Quantity :" + plant.quantity;
 
   const plantPrice = document.createElement("p");
   plantPrice.textContent = `${plant.price} DH`;
@@ -30,21 +30,27 @@ export function createPlantCard(plant) {
 
   const plantExposition = document.createElement("p");
   plantExposition.className = "plant-card__exposition";
-  plantExposition.textContent = plant.exposition;
+  plantExposition.textContent = "Exposition :" + plant.exposition;
 
   const plantWatering = document.createElement("p");
-  plantWatering.textContent = plant.watering;
+  plantWatering.textContent = "Watering : " + plant.watering;
   plantWatering.className = "plant-card__watering";
 
   const editButton = document.createElement("button");
+  editButton.className = "btn btn--ghost btn--sm";
   editButton.textContent = "Modifier";
   editButton.type = "button";
   editButton.dataset.plantId = plant.id;
 
   const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Delete";
+  deleteButton.className = "btn btn--ghost btn--sm plant-card__delete";
+  deleteButton.textContent = "Supprimer";
   deleteButton.type = "button";
   deleteButton.dataset.deletePlantId = plant.id;
+
+  const plantActions = document.createElement("div");
+  plantActions.className = "plant-card__actions";
+  plantActions.append(editButton, deleteButton);
 
   plantCard.append(
     plantImage,
@@ -55,8 +61,7 @@ export function createPlantCard(plant) {
     plantWatering,
     plantQuantity,
     plantPrice,
-    editButton,
-    deleteButton,
+    plantActions,
   );
 
   if (plant.quantity <= 5) {
