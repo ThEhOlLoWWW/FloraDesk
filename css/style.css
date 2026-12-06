@@ -425,6 +425,81 @@ select.field option {
   object-fit: cover;
 }
 
+/* ---------- Carte plante ---------- */
+.plant-card {
+  position: relative; /* ancre le badge */
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 1rem;
+}
+
+/* l'image reste pleine largeur, le texte reçoit le padding */
+.plant-card__name,
+.plant-card__scientific,
+.plant-card__category,
+.plant-card__exposition,
+.plant-card__watering,
+.plant-card__quantity,
+.plant-card__price,
+.plant-card__actions {
+  padding-inline: 1rem;
+}
+
+.plant-card__name {
+  margin-top: 0.75rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.plant-card__scientific {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.plant-card__category {
+  color: var(--lime);
+  font-size: 1rem;
+}
+
+.plant-card__exposition,
+.plant-card__watering {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.plant-card__price {
+  margin-top: 0.5rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.plant-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.plant-card__delete:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.plant-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--amber);
+  color: #1a1200;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
 /* ---------- État vide ---------- */
 .empty-state {
   text-align: center;
